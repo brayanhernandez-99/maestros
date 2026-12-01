@@ -30,23 +30,69 @@
 	// Scrolly.
 		$('.scrolly').scrolly();
 
-	// Visor de fotos: abre la imagen encima de la página en vez de en otra pestaña.
-		var $lightbox = $('<div class="lightbox"><button type="button" class="lightbox-close" aria-label="Cerrar">&times;</button><img alt="" /></div>').appendTo($body);
+	// Visor: abre la foto o el video encima de la página en vez de en otra pestaña.
+		var $lightbox = $('<div class="lightbox"><button type="button" class="lightbox-close" aria-label="Cerrar">&times;</button><img alt="" /><video controls playsinline></video></div>').appendTo($body),
+			$lightboxImg = $lightbox.children('img'),
+			lightboxVideo = $lightbox.children('video')[0];
+
+		function closeLightbox() {
+			$lightbox.removeClass('visible');
+			lightboxVideo.pause();
+		}
 
 		$('#services .image, #testimonys .image').on('click', function(e) {
+			var isVideo = /\.mp4$/.test(this.href);
+
 			e.preventDefault();
-			$lightbox.children('img').attr('src', this.href);
+			$lightboxImg.toggle(!isVideo);
+			$(lightboxVideo).toggle(isVideo);
+
+			if (isVideo) {
+				$(this).find('video')[0].pause();
+				lightboxVideo.src = this.href;
+				lightboxVideo.play();
+			}
+			else
+				$lightboxImg.attr('src', this.href);
+
 			$lightbox.addClass('visible');
 		});
 
-		$lightbox.on('click', function() {
-			$lightbox.removeClass('visible');
-		});
+		$lightbox.on('click', closeLightbox);
+		$(lightboxVideo).on('click', function(e) { e.stopPropagation(); });
 
 		$window.on('keydown', function(e) {
 			if (e.key === 'Escape')
-				$lightbox.removeClass('visible');
+				closeLightbox();
 		});
+
+	// Videos del carrusel: se reproducen sin sonido al pasar el mouse (escritorio) o al verse en pantalla (móvil).
+		var $cards = $('#services video');
+
+		$cards.on('play pause', function(e) {
+			$(this).parent().toggleClass('is-playing', e.type === 'play');
+		});
+
+		if (window.matchMedia('(hover: hover)').matches)
+			$cards.closest('article').on('mouseenter', function() {
+				$(this).find('video')[0].play();
+			}).on('mouseleave', function() {
+				var video = $(this).find('video')[0];
+				video.pause();
+				video.currentTime = 0;
+			});
+		else {
+			var observer = new IntersectionObserver(function(entries) {
+				entries.forEach(function(entry) {
+					if (entry.isIntersecting)
+						entry.target.play();
+					else
+						entry.target.pause();
+				});
+			}, { threshold: 0.6 });
+
+			$cards.each(function() { observer.observe(this); });
+		}
 
 	// Galería de fotos: muestra todas al pulsar "Ver más" (solo se recorta en móvil).
 		$('#testimonys').addClass('is-collapsed').find('.show-more').on('click', function() {

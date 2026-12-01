@@ -3,8 +3,8 @@
 
         <!-- Amarres de amor -->
         <article>
-            <a href="<?= BASE_URL ?>/images/services/amarres-amor.webp" class="image featured" target="_blank">
-                <img loading="lazy" src="<?= BASE_URL ?>/images/services/amarres-amor.webp" alt="Amarres de amor" />
+            <a href="<?= BASE_URL ?>/images/services/amarres-amor.mp4" class="image featured" target="_blank">
+                <video src="<?= BASE_URL ?>/images/services/amarres-amor.mp4" muted loop playsinline preload="none" poster="<?= BASE_URL ?>/images/services/amarres-amor.jpg" aria-label="Amarres de amor"></video>
             </a>
             <header>
                 <h3>Amarres de amor</h3>
@@ -15,8 +15,8 @@
 
         <!-- Amarres del mismo sexo -->
         <article>
-            <a href="<?= BASE_URL ?>/images/services/amarres-mismo-sexo.webp" class="image featured" target="_blank">
-                <img loading="lazy" src="<?= BASE_URL ?>/images/services/amarres-mismo-sexo.webp" alt="Amarres del mismo sexo" />
+            <a href="<?= BASE_URL ?>/images/services/amarres-mismo-sexo.mp4" class="image featured" target="_blank">
+                <video src="<?= BASE_URL ?>/images/services/amarres-mismo-sexo.mp4" muted loop playsinline preload="none" poster="<?= BASE_URL ?>/images/services/amarres-mismo-sexo.jpg" aria-label="Amarres del mismo sexo"></video>
             </a>
             <header>
                 <h3>Amarres del mismo sexo</h3>
@@ -27,8 +27,8 @@
 
         <!-- Rituales de atracción -->
         <article>
-            <a href="<?= BASE_URL ?>/images/services/rituales-atraccion.webp" class="image featured" target="_blank">
-                <img loading="lazy" src="<?= BASE_URL ?>/images/services/rituales-atraccion.webp" alt="Rituales de atracción" />
+            <a href="<?= BASE_URL ?>/images/services/rituales-atraccion.mp4" class="image featured" target="_blank">
+                <video src="<?= BASE_URL ?>/images/services/rituales-atraccion.mp4" muted loop playsinline preload="none" poster="<?= BASE_URL ?>/images/services/rituales-atraccion.jpg" aria-label="Rituales de atracción"></video>
             </a>
             <header>
                 <h3>Rituales de atracción</h3>
@@ -39,8 +39,8 @@
 
         <!-- Endulzamientos -->
         <article>
-            <a href="<?= BASE_URL ?>/images/services/endulzamientos.webp" class="image featured" target="_blank">
-                <img loading="lazy" src="<?= BASE_URL ?>/images/services/endulzamientos.webp" alt="Endulzamientos" />
+            <a href="<?= BASE_URL ?>/images/services/endulzamientos.mp4" class="image featured" target="_blank">
+                <video src="<?= BASE_URL ?>/images/services/endulzamientos.mp4" muted loop playsinline preload="none" poster="<?= BASE_URL ?>/images/services/endulzamientos.jpg" aria-label="Endulzamientos"></video>
             </a>
             <header>
                 <h3>Endulzamientos</h3>
@@ -51,8 +51,8 @@
 
         <!-- Protégete de enemigos -->
         <article>
-            <a href="<?= BASE_URL ?>/images/services/proteccion-enemigos.webp" class="image featured" target="_blank">
-                <img loading="lazy" src="<?= BASE_URL ?>/images/services/proteccion-enemigos.webp" alt="Protección de enemigos" />
+            <a href="<?= BASE_URL ?>/images/services/proteccion-enemigos.mp4" class="image featured" target="_blank">
+                <video src="<?= BASE_URL ?>/images/services/proteccion-enemigos.mp4" muted loop playsinline preload="none" poster="<?= BASE_URL ?>/images/services/proteccion-enemigos.jpg" aria-label="Protección de enemigos"></video>
             </a>
             <header>
                 <h3>Protégete de enemigos</h3>
@@ -63,8 +63,8 @@
 
         <!-- Magia blanca -->
         <article>
-            <a href="<?= BASE_URL ?>/images/services/magia-blanca.webp" class="image featured" target="_blank">
-                <img loading="lazy" src="<?= BASE_URL ?>/images/services/magia-blanca.webp" alt="Magia blanca" />
+            <a href="<?= BASE_URL ?>/images/services/magia-blanca.mp4" class="image featured" target="_blank">
+                <video src="<?= BASE_URL ?>/images/services/magia-blanca.mp4" muted loop playsinline preload="none" poster="<?= BASE_URL ?>/images/services/magia-blanca.jpg" aria-label="Magia blanca"></video>
             </a>
             <header>
                 <h3>Magia blanca</h3>
@@ -75,8 +75,8 @@
 
         <!-- Atracción de dinero -->
         <article>
-            <a href="<?= BASE_URL ?>/images/services/atraccion-dinero.webp" class="image featured" target="_blank">
-                <img loading="lazy" src="<?= BASE_URL ?>/images/services/atraccion-dinero.webp" alt="Atracción de dinero" />
+            <a href="<?= BASE_URL ?>/images/services/atraccion-dinero.mp4" class="image featured" target="_blank">
+                <video src="<?= BASE_URL ?>/images/services/atraccion-dinero.mp4" muted loop playsinline preload="none" poster="<?= BASE_URL ?>/images/services/atraccion-dinero.jpg" aria-label="Atracción de dinero"></video>
             </a>
             <header>
                 <h3>Atracción de dinero</h3>
@@ -87,8 +87,8 @@
 
         <!-- Mejora tu salud -->
         <article>
-            <a href="<?= BASE_URL ?>/images/services/mejora-salud.webp" class="image featured" target="_blank">
-                <img loading="lazy" src="<?= BASE_URL ?>/images/services/mejora-salud.webp" alt="Mejora tu salud" />
+            <a href="<?= BASE_URL ?>/images/services/mejora-salud.mp4" class="image featured" target="_blank">
+                <video src="<?= BASE_URL ?>/images/services/mejora-salud.mp4" muted loop playsinline preload="none" poster="<?= BASE_URL ?>/images/services/mejora-salud.jpg" aria-label="Mejora tu salud"></video>
             </a>
             <header>
                 <h3>Mejora tu salud</h3>
@@ -99,8 +99,8 @@
 
         <!-- Libera tu aura -->
         <article>
-            <a href="<?= BASE_URL ?>/images/services/libera-aura.webp" class="image featured" target="_blank">
-                <img loading="lazy" src="<?= BASE_URL ?>/images/services/libera-aura.webp" alt="Libera tu aura" />
+            <a href="<?= BASE_URL ?>/images/services/libera-aura.mp4" class="image featured" target="_blank">
+                <video src="<?= BASE_URL ?>/images/services/libera-aura.mp4" muted loop playsinline preload="none" poster="<?= BASE_URL ?>/images/services/libera-aura.jpg" aria-label="Libera tu aura"></video>
             </a>
             <header>
                 <h3>Libera tu aura</h3>
@@ -111,8 +111,8 @@
 
         <!-- Expulsión de maleficios -->
         <article>
-            <a href="<?= BASE_URL ?>/images/services/expulsion-maleficios.webp" class="image featured" target="_blank">
-                <img loading="lazy" src="<?= BASE_URL ?>/images/services/expulsion-maleficios.webp" alt="Expulsión de maleficios" />
+            <a href="<?= BASE_URL ?>/images/services/expulsion-maleficios.mp4" class="image featured" target="_blank">
+                <video src="<?= BASE_URL ?>/images/services/expulsion-maleficios.mp4" muted loop playsinline preload="none" poster="<?= BASE_URL ?>/images/services/expulsion-maleficios.jpg" aria-label="Expulsión de maleficios"></video>
             </a>
             <header>
                 <h3>Expulsión de maleficios</h3>
@@ -123,8 +123,8 @@
 
         <!-- Ruptura de brujerías -->
         <article>
-            <a href="<?= BASE_URL ?>/images/services/ruptura-brujerias.webp" class="image featured" target="_blank">
-                <img loading="lazy" src="<?= BASE_URL ?>/images/services/ruptura-brujerias.webp" alt="Ruptura de brujerías" />
+            <a href="<?= BASE_URL ?>/images/services/ruptura-brujerias.mp4" class="image featured" target="_blank">
+                <video src="<?= BASE_URL ?>/images/services/ruptura-brujerias.mp4" muted loop playsinline preload="none" poster="<?= BASE_URL ?>/images/services/ruptura-brujerias.jpg" aria-label="Ruptura de brujerías"></video>
             </a>
             <header>
                 <h3>Ruptura de brujerías</h3>
@@ -135,8 +135,8 @@
 
         <!-- Limpiezas energéticas -->
         <article>
-            <a href="<?= BASE_URL ?>/images/services/limpiezas-energeticas.webp" class="image featured" target="_blank">
-                <img loading="lazy" src="<?= BASE_URL ?>/images/services/limpiezas-energeticas.webp" alt="Limpiezas energéticas" />
+            <a href="<?= BASE_URL ?>/images/services/limpiezas-energeticas.mp4" class="image featured" target="_blank">
+                <video src="<?= BASE_URL ?>/images/services/limpiezas-energeticas.mp4" muted loop playsinline preload="none" poster="<?= BASE_URL ?>/images/services/limpiezas-energeticas.jpg" aria-label="Limpiezas energéticas"></video>
             </a>
             <header>
                 <h3>Limpiezas energéticas</h3>
@@ -147,8 +147,8 @@
 
         <!-- Rituales para conseguir trabajo -->
         <article>
-            <a href="<?= BASE_URL ?>/images/services/rituales-trabajo.webp" class="image featured" target="_blank">
-                <img loading="lazy" src="<?= BASE_URL ?>/images/services/rituales-trabajo.webp" alt="Rituales para conseguir trabajo" />
+            <a href="<?= BASE_URL ?>/images/services/rituales-trabajo.mp4" class="image featured" target="_blank">
+                <video src="<?= BASE_URL ?>/images/services/rituales-trabajo.mp4" muted loop playsinline preload="none" poster="<?= BASE_URL ?>/images/services/rituales-trabajo.jpg" aria-label="Rituales para conseguir trabajo"></video>
             </a>
             <header>
                 <h3>Rituales para conseguir trabajo</h3>
@@ -159,8 +159,8 @@
 
         <!-- Unión familiar -->
         <article>
-            <a href="<?= BASE_URL ?>/images/services/union-familiar.webp" class="image featured" target="_blank">
-                <img loading="lazy" src="<?= BASE_URL ?>/images/services/union-familiar.webp" alt="Unión familiar" />
+            <a href="<?= BASE_URL ?>/images/services/union-familiar.mp4" class="image featured" target="_blank">
+                <video src="<?= BASE_URL ?>/images/services/union-familiar.mp4" muted loop playsinline preload="none" poster="<?= BASE_URL ?>/images/services/union-familiar.jpg" aria-label="Unión familiar"></video>
             </a>
             <header>
                 <h3>Unión familiar</h3>
@@ -171,8 +171,8 @@
 
         <!-- Protección contra envidias -->
         <article>
-            <a href="<?= BASE_URL ?>/images/services/proteccion-envidia.webp" class="image featured" target="_blank">
-                <img loading="lazy" src="<?= BASE_URL ?>/images/services/proteccion-envidia.webp" alt="Protección contra envidias" />
+            <a href="<?= BASE_URL ?>/images/services/proteccion-envidia.mp4" class="image featured" target="_blank">
+                <video src="<?= BASE_URL ?>/images/services/proteccion-envidia.mp4" muted loop playsinline preload="none" poster="<?= BASE_URL ?>/images/services/proteccion-envidia.jpg" aria-label="Protección contra envidias"></video>
             </a>
             <header>
                 <h3>Protección contra envidias</h3>
@@ -183,8 +183,8 @@
 
         <!-- Éxito en negocios -->
         <article>
-            <a href="<?= BASE_URL ?>/images/services/exito-negocios.webp" class="image featured" target="_blank">
-                <img loading="lazy" src="<?= BASE_URL ?>/images/services/exito-negocios.webp" alt="Éxito en negocios" />
+            <a href="<?= BASE_URL ?>/images/services/exito-negocios.mp4" class="image featured" target="_blank">
+                <video src="<?= BASE_URL ?>/images/services/exito-negocios.mp4" muted loop playsinline preload="none" poster="<?= BASE_URL ?>/images/services/exito-negocios.jpg" aria-label="Éxito en negocios"></video>
             </a>
             <header>
                 <h3>Éxito en negocios</h3>
@@ -195,8 +195,8 @@
 
         <!-- Rituales de prosperidad -->
         <article>
-            <a href="<?= BASE_URL ?>/images/services/prosperidad.webp" class="image featured" target="_blank">
-                <img loading="lazy" src="<?= BASE_URL ?>/images/services/prosperidad.webp" alt="Rituales de prosperidad" />
+            <a href="<?= BASE_URL ?>/images/services/prosperidad.mp4" class="image featured" target="_blank">
+                <video src="<?= BASE_URL ?>/images/services/prosperidad.mp4" muted loop playsinline preload="none" poster="<?= BASE_URL ?>/images/services/prosperidad.jpg" aria-label="Rituales de prosperidad"></video>
             </a>
             <header>
                 <h3>Rituales de prosperidad</h3>
@@ -207,8 +207,8 @@
 
         <!-- Rituales para la suerte -->
         <article>
-            <a href="<?= BASE_URL ?>/images/services/suerte.webp" class="image featured" target="_blank">
-                <img loading="lazy" src="<?= BASE_URL ?>/images/services/suerte.webp" alt="Rituales para la suerte" />
+            <a href="<?= BASE_URL ?>/images/services/suerte.mp4" class="image featured" target="_blank">
+                <video src="<?= BASE_URL ?>/images/services/suerte.mp4" muted loop playsinline preload="none" poster="<?= BASE_URL ?>/images/services/suerte.jpg" aria-label="Rituales para la suerte"></video>
             </a>
             <header>
                 <h3>Rituales para la suerte</h3>
