@@ -1,22 +1,24 @@
+<?php $forbidden = http_response_code() === 403; ?>
 <!DOCTYPE HTML>
-<html>
+<html lang="es">
 	<head>
-		<title>404 - Página no encontrada | Maestros del Amor</title>
+		<title><?= $forbidden ? '403 - Acceso denegado' : '404 - Página no encontrada' ?> | Portal del Amor</title>
 		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,300italic,400,400italic,600|Great+Vibes&display=swap" />
 		<link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/main.css" />
-		<link rel="icon" href="<?= BASE_URL ?>/images/maestrosdelamor.ico" type="image/x-icon">
+		<link rel="icon" href="<?= BASE_URL ?>/images/favicon.png" type="image/png">
 		<noscript><link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/noscript.css" /></noscript>
 	</head>
 
 	<body class="error">
-		<header>
-			<h3>Error 404</h3>
-		</header>
-			<p>
-				La página que buscas no existe o ha sido movida.<br><br>
-				<a href="<?= BASE_URL ?>">Volver al inicio</a>
-			</p>
-		<hr />
+		<main>
+			<p class="logo">Portal del Amor</p>
+			<h1><?= $forbidden ? 'Acceso denegado' : 'Página no encontrada' ?></h1>
+			<p><?= $forbidden ? 'No tienes permiso para ver esta página.' : 'La página que buscas no existe o ha sido movida.' ?></p>
+			<a href="<?= BASE_URL ?>" class="button">Volver al inicio</a>
+		</main>
 	</body>
 </html>

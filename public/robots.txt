@@ -3,4 +3,4 @@ Allow: /
 Disallow: /app/
 Disallow: /storage/
 
-Sitemap: https://maestrosdelamor.local/resources/sitemap.xml
+Sitemap: https://portaldelamor.com/resources/sitemap.xml

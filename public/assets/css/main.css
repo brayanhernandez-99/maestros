@@ -1,5 +1,3 @@
-@import url("https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,300italic,400,400italic,600");
-@import url("fontawesome-all.min.css");
 
 html, body, div, span, applet, object,
 iframe, h1, h2, h3, h4, h5, h6, p, blockquote,
@@ -215,11 +213,6 @@ input, select, textarea {
 			right: -1px;
 		}
 
-	.timestamp {
-		color: rgba(128, 128, 128, 0.8);
-		font-size: 0.8em;
-	}
-
 
 
 /* Button home page, arrow down */
@@ -273,6 +266,62 @@ input, select, textarea {
 		color: rgb(254, 65, 100);
 	}
 
+	ul.testimonials {
+		list-style: none;
+		padding-left: 0;
+	}
+
+	ul.testimonials li + li {
+		margin-top: 1.5em;
+	}
+
+	article.tweet {
+		text-align: left;
+		padding: 1.5em;
+		border: 1px solid rgba(255, 255, 255, 0.12);
+		border-radius: 16px;
+	}
+
+	article.tweet .stars {
+		color: rgb(254, 65, 100);
+		margin-bottom: 0.5em;
+	}
+
+	article.tweet p {
+		margin-bottom: 1.25em;
+		text-align: left;
+	}
+
+	article.tweet footer {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		font-style: normal;
+	}
+
+	article.tweet h3 {
+		margin: 0;
+		line-height: 1.3;
+	}
+
+	article.tweet .service {
+		color: #999;
+		font-size: 0.9em;
+	}
+
+	.tweet .avatar {
+		display: flex;
+		flex-shrink: 0;
+		justify-content: center;
+		align-items: center;
+		width: 48px;
+		height: 48px;
+		border-radius: 50%;
+		background-color: rgb(254, 65, 100);
+		color: #fff;
+		font-size: 20px;
+	}
+
 
 
 /* WhatsApp Button */
@@ -308,30 +357,37 @@ input, select, textarea {
 
 	.whatsapp-float {
 		position: fixed;
-		bottom: 20px;
-		right: 20px;
-		width: 70px;
-		height: 70px;
+		bottom: 24px;
+		right: 24px;
+		width: 56px;
+		height: 56px;
 		background-color: #25D366;
 		border-radius: 50%;
 		display: flex;
 		justify-content: center;
 		align-items: center;
+		color: #fff;
+		font-size: 28px;
 		text-decoration: none;
-		box-shadow: 0 8px 15px rgba(0,0,0,0.2);
-		transition: transform 0.3s ease, box-shadow 0.3s ease;
+		box-shadow: 0 4px 16px rgba(37, 211, 102, 0.4);
+		transition: box-shadow 0.2s ease, opacity 0.3s ease, visibility 0.3s ease;
+		animation: wa-bounce 2s ease-in-out infinite;
 		z-index: 1000;
 	}
 
-	.whatsapp-float:hover {
-		transform: translateY(-5px);
-		box-shadow: 0 12px 20px rgba(0,0,0,0.3);
+	.whatsapp-float.is-hidden {
+		opacity: 0;
+		visibility: hidden;
 	}
 
-	.whatsapp-float img {
-		width: 40%; 
-		height: 40%;
-		object-fit: contain;
+	.whatsapp-float:hover {
+		color: #fff;
+		box-shadow: 0 6px 24px rgba(37, 211, 102, 0.6);
+	}
+
+	@keyframes wa-bounce {
+		0%, 100% { transform: translateY(0); }
+		50% { transform: translateY(-6px); }
 	}
 
 
@@ -2693,15 +2749,17 @@ input, select, textarea {
 
 	.carousel article {
 		position: relative;
-		border-radius: 8px;
-		transition: all 0.9s ease-in-out;
+		border-radius: 12px;
+		border: 3px solid transparent;
+		overflow: hidden;
 	}
 
-	.carousel article:hover {
-		transform: scale(1.03);
-		border: 3px solid rgb(254, 65, 100);
-		border-radius: 8px;
-		box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+	@media (hover: hover) {
+		.carousel article:hover {
+			transform: scale(1.02);
+			border-color: rgb(254, 65, 100);
+			box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+		}
 	}
 
 
@@ -2713,7 +2771,6 @@ input, select, textarea {
 		width: 100%;
 		height: 250px;
 		object-fit: cover;
-		border-radius: 8px;
 	}
 
 	@media screen and (max-width: 736px) {
@@ -2991,6 +3048,23 @@ input, select, textarea {
 			background: #ef8376;
 		}
 
+		#header .button.whatsapp {
+			width: auto;
+			height: auto;
+			line-height: inherit;
+			font-size: 1em;
+			font-weight: 600;
+			border-radius: 0.5em;
+			padding: 0.75em 1.75em;
+			margin-top: 1.5em;
+			background: rgb(254, 65, 100);
+			box-shadow: 0 6px 20px rgba(254, 65, 100, 0.35);
+		}
+
+			#header .button.whatsapp:hover {
+				background: #e8325a;
+			}
+
 		input[type="button"].alt,
 		input[type="submit"].alt,
 		input[type="reset"].alt,
@@ -3015,6 +3089,15 @@ input, select, textarea {
 
 		.post.stub header {
 			margin: 0;
+		}
+
+		.post.stub video {
+			display: block;
+			width: 100%;
+			max-width: 280px;
+			margin: 0 auto 1em auto;
+			border-radius: 8px;
+			background: #000;
 		}
 
 /* Icons */
@@ -3131,6 +3214,22 @@ input, select, textarea {
 				color: inherit;
 			}
 
+			#header h1 #logo {
+				font-family: 'Great Vibes', cursive;
+				font-weight: 400;
+				font-size: 1.4em;
+				word-spacing: 0.15em;
+				border-bottom: 0;
+			}
+
+		#header header p {
+			max-width: 36em;
+			margin-left: auto;
+			margin-right: auto;
+			text-align: center;
+			text-wrap: balance;
+		}
+
 		#header .button {
 			display: inline-block;
 			border-radius: 100%;
@@ -3175,15 +3274,8 @@ input, select, textarea {
 			top: 0;
 			width: 100%;
 			height: 100%;
-			opacity: 0;
-			-moz-transition: opacity 2.5s ease-in-out;
-			-webkit-transition: opacity 2.5s ease-in-out;
-			-ms-transition: opacity 2.5s ease-in-out;
-			transition: opacity 2.5s ease-in-out;
-			-moz-transition-delay: 0.5s;
-			-webkit-transition-delay: 0.5s;
-			-ms-transition-delay: 0.5s;
-			transition-delay: 0.5s;
+			opacity: 0.45;
+			transition: opacity 1s ease-in-out;
 		}
 
 	body.homepage.is-preload #header:after {
@@ -3191,35 +3283,49 @@ input, select, textarea {
 	}
 
 	body.error {
-    background-color: #f0f4f4;
-    color: #5b5b5b;
-    font-family: 'Source Sans Pro', sans-serif;
-    text-align: center;
-    padding: 2em;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		min-height: 100vh;
+		padding: 2em;
+		text-align: center;
+		background: linear-gradient(rgba(28, 9, 32, 0.6), rgba(28, 9, 32, 0.6)), url('/images/background.jpg') center / cover;
 	}
 
-	body.error h3 {
-		font-size: 2em;
-		color: #483949;
-		margin-bottom: 0.5em;
-		text-align: left;
-	}
+		body.error .logo {
+			font-family: 'Great Vibes', cursive;
+			font-size: 3.5em;
+			line-height: 1.2;
+			word-spacing: 0.15em;
+			color: #fff;
+			margin-bottom: 0.25em;
+		}
 
-	body.error p {
-		font-size: 1.25em;
-		color: #5b5b5b;
-		margin-bottom: 1.5em;
-	}
+		body.error h1 {
+			font-size: 1.5em;
+			color: #fff;
+			margin-bottom: 0.5em;
+		}
 
-	body.error a {
-		color: #fe4164;
-		text-decoration: none;
-		font-weight: bold;
-	}
+		body.error p {
+			color: #ddd;
+			text-align: center;
+			margin-bottom: 1.5em;
+		}
 
-	body.error-page a:hover {
-		text-decoration: underline;
-	}
+		body.privacy main {
+			max-width: 45em;
+		}
+
+		body.privacy h2 {
+			font-size: 1.1em;
+			color: #fff;
+			text-align: left;
+		}
+
+		body.privacy p {
+			text-align: left;
+		}
 
 /* Nav */
 
@@ -3358,7 +3464,7 @@ input, select, textarea {
 
 		#banner header > p {
 			margin-bottom: 0;
-			text-align: justify !important;
+			text-align: center;
 			margin-left: 2em;
 			margin-right: 2em;
 		}
@@ -3526,7 +3632,14 @@ input, select, textarea {
 				transform: scaleX(-1);
 			}
 
+		@media (hover: none) {
+			.carousel .forward, .carousel .backward {
+				font-size: 0.6em;
+			}
+		}
+
 		.carousel .reel {
+			display: flex;
 			white-space: nowrap;
 			position: relative;
 			-webkit-overflow-scrolling: touch;
@@ -3534,23 +3647,17 @@ input, select, textarea {
 		}
 
 		.carousel article {
-			display: inline-block;
+			display: flex;
+			flex-direction: column;
+			flex: none;
 			width: 18em;
 			background: #fff;
 			text-align: center;
 			padding: 0 1em 3em 1em;
 			margin: 0 2em 0 0;
 			white-space: normal;
-			opacity: 1.0;
-			-moz-transition: opacity 0.75s ease-in-out;
-			-webkit-transition: opacity 0.75s ease-in-out;
-			-ms-transition: opacity 0.75s ease-in-out;
-			transition: opacity 0.75s ease-in-out;
+			transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
 		}
-
-			.carousel article.loading {
-				opacity: 0;
-			}
 
 			.carousel article .image {
 				position: relative;
@@ -3563,6 +3670,11 @@ input, select, textarea {
 
 			.carousel article p {
 				text-align: center;
+				color: #483949;
+			}
+
+			.carousel article footer {
+				margin-top: auto;
 			}
 
 /* Wide */
@@ -3652,11 +3764,6 @@ input, select, textarea {
 			}
 
 			.tweet {
-				text-align: center;
-			}
-
-			.timestamp {
-				display: block;
 				text-align: center;
 			}
 
@@ -3825,10 +3932,10 @@ input, select, textarea {
 				transition: transform 0.5s ease;
 				display: block;
 				height: 44px;
-				left: 0;
+				right: 12px;
 				position: fixed;
-				top: 0;
-				width: 100%;
+				top: 12px;
+				width: 44px;
 				z-index: 10001;
 			}
 
@@ -3861,19 +3968,18 @@ input, select, textarea {
 						font-style: normal;
 						content: '\f0c9';
 						color: #fff;
-						color: rgba(255, 255, 255, 0.75);
 						text-align: center;
 						display: block;
-						font-size: 14px;
-						width: 80px;
-						height: 30px;
-						line-height: 30px;
+						font-size: 18px;
+						width: 44px;
+						height: 44px;
+						line-height: 44px;
 						position: absolute;
-						left: 50%;
-						margin-left: -40px;
-						background: rgba(132, 128, 136, 0.75);
-						border-top: 0;
-						border-radius: 0 0 0.35em 0.35em;
+						left: 0;
+						top: 0;
+						background: rgba(28, 9, 32, 0.8);
+						border-radius: 50%;
+						box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
 					}
 
 			#navPanel {
@@ -4080,5 +4186,173 @@ input, select, textarea {
 					.carousel article .image {
 						margin-bottom: 2em;
 					}
+
+	}
+
+/* Carousel: espacio para el hover e indicador de posición */
+
+	.carousel {
+		padding-top: 0.5em;
+		padding-bottom: 0.5em;
+	}
+
+	.carousel .reel {
+		overflow-x: auto;
+		overflow-y: hidden;
+		padding-top: 1.5em;
+		padding-bottom: 1.5em;
+		scrollbar-width: none;
+	}
+
+	.carousel .reel::-webkit-scrollbar {
+		display: none;
+	}
+
+	.carousel .progress {
+		position: relative;
+		width: 60%;
+		max-width: 24em;
+		height: 5px;
+		margin: 0 auto;
+		border-radius: 3px;
+		background: rgba(0, 0, 0, 0.1);
+		overflow: hidden;
+	}
+
+	.carousel .progress span {
+		position: absolute;
+		top: 0;
+		left: 0;
+		min-width: 2em;
+		height: 100%;
+		border-radius: 3px;
+		background: rgb(254, 65, 100);
+	}
+
+/* Títulos visibles de las secciones del footer */
+
+	#footer .section-title {
+		margin: -1em 0 1.5em 0;
+		font-size: 1.1em;
+	}
+
+/* Galería de fotos: "Ver más" en móvil */
+
+	#testimonys .show-more {
+		display: none;
+	}
+
+	@media screen and (max-width: 736px) {
+
+		#testimonys.is-collapsed .row > div:nth-child(n+5) {
+			display: none;
+		}
+
+		#testimonys.is-collapsed .show-more {
+			display: block;
+			margin: 1em auto 0 auto;
+		}
+
+	}
+
+/* Carousel: en pantallas táctiles cada deslizamiento encaja en una tarjeta */
+
+	@media (hover: none) {
+
+		.carousel .reel {
+			scroll-snap-type: x mandatory;
+		}
+
+		.carousel article {
+			scroll-snap-align: center;
+		}
+
+	}
+
+/* Visor de fotos */
+
+	.lightbox {
+		position: fixed;
+		inset: 0;
+		z-index: 10002;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		background: rgba(0, 0, 0, 0.85);
+		cursor: zoom-out;
+		opacity: 0;
+		visibility: hidden;
+		transition: opacity 0.3s ease, visibility 0.3s ease;
+	}
+
+		.lightbox.visible {
+			opacity: 1;
+			visibility: visible;
+		}
+
+		.lightbox img {
+			max-width: 90vw;
+			max-height: 90vh;
+			border-radius: 8px;
+		}
+
+		.lightbox-close {
+			position: absolute;
+			top: 12px;
+			right: 12px;
+			width: 44px;
+			height: 44px;
+			padding: 0;
+			border-radius: 50%;
+			background: rgba(255, 255, 255, 0.15);
+			color: #fff;
+			font-size: 28px;
+			line-height: 44px;
+		}
+
+/* Banner: puntos clave */
+
+	#banner .benefits {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 2em;
+		max-width: 60em;
+		margin: 2.5em auto 0 auto;
+		padding: 0 2em;
+		list-style: none;
+	}
+
+		#banner .benefits i {
+			display: inline-block;
+			width: 3em;
+			height: 3em;
+			line-height: 3em;
+			border-radius: 50%;
+			background: rgb(254, 65, 100);
+			color: #fff;
+			font-size: 1.25em;
+			margin-bottom: 0.75em;
+		}
+
+		#banner .benefits h3 {
+			margin-bottom: 0.25em;
+		}
+
+		#banner .benefits p {
+			text-align: center;
+			margin: 0;
+		}
+
+	@media screen and (max-width: 736px) {
+
+		#banner .benefits {
+			grid-template-columns: 1fr;
+			padding: 0;
+		}
+
+		#banner header > p {
+			margin-left: 0;
+			margin-right: 0;
+		}
 
 	}

@@ -1,11 +1,22 @@
 <!DOCTYPE HTML>
-<html>
+<html lang="es">
 	<head>
-		<title>Maestros del Amor</title>
+		<title>Portal del Amor | Amarres de amor, limpiezas y rituales</title>
 		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content="Consulta con nuestros profesionales en amarres de amor, limpiezas energéticas y rituales. Atención directa por WhatsApp." />
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content="Portal del Amor" />
+		<meta property="og:description" content="Consulta con nuestros profesionales en amarres de amor, limpiezas energéticas y rituales. Atención directa por WhatsApp." />
+		<meta property="og:url" content="<?= BASE_URL ?>/" />
+		<meta property="og:image" content="<?= BASE_URL ?>/images/background.jpg" />
+		<meta property="og:locale" content="es_ES" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,300italic,400,400italic,600|Great+Vibes&display=swap" />
+		<link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/fontawesome-all.min.css" />
 		<link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/main.css" />
-		<link rel="icon" href="<?= BASE_URL ?>/images/favicon.ico" type="image/x-icon">
+		<link rel="icon" href="<?= BASE_URL ?>/images/favicon.png" type="image/png">
 		<noscript><link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/noscript.css" /></noscript>
 	</head>
 	<body class="homepage is-preload">
@@ -17,12 +28,13 @@
 				<!-- Home -->
 				<div class="inner">
 					<header>
-						<h1><a href="<?= BASE_URL ?>" id="logo">Maestros del amor</a></h1>
+						<h1><a href="<?= BASE_URL ?>" id="logo">Portal del Amor</a></h1>
 						<hr />
 						<p>
-							Consulta con nosotros, nuestros profesionales te estarán esperando <br>
-							para brindarte la mejor atención y ayudarte a encontrar la solución que necesitas.
+							¿Problemas en el amor o mala racha?<br>
+							Cuéntanos tu caso y descubre cómo podemos ayudarte hoy mismo.
 						</p>
+						<a href="<?php echo getWhatsappUrl(); ?>" class="button whatsapp" target="_blank"><i class="fab fa-whatsapp"></i> Escríbenos por WhatsApp</a>
 					</header>
 					<footer>
 						<a href="#banner" class="scrolly scroll-down">
@@ -39,18 +51,28 @@
 			<!-- Banner -->
 			<section id="banner">
 				<header>
-					<h2><a class="scrolly" href="#services">Garantizamos todos nuestros trabajos</a></h2>
+					<h2><a class="scrolly" href="#services">Trabajos serios y confidenciales</a></h2>
 					<p>
-						Si a pesar de tus esfuerzos no logras alcanzar el éxito en tu vida, si te sientes solo, sin amor, con problemas de salud que no tienen explicación, 
-						o si la pobreza y la mala suerte parecen seguirte, ha llegado el momento de acudir a los
-						<a href="<?php echo getWhatsappUrl('Amarres de amor'); ?>" target="_blank">Maestros del Amor</a>.  
-						<br><br>
-						Te ofrecemos resultados garantizados: si no quedas satisfecho(a) con el trabajo realizado, 
-						te devolveremos el 100% de tu dinero, incluyendo el valor de los materiales utilizados.  
-						<br><br>
-						Conoce más sobre nuestros servicios y contáctanos, estaremos disponibles para brindarte nuestra ayuda.
+						Si te sientes solo, sin amor o la mala suerte parece seguirte, ha llegado el momento de acudir al Portal del Amor.
 					</p>
 				</header>
+				<ul class="benefits">
+					<li>
+						<i class="fas fa-shield-alt"></i>
+						<h3>Confidencialidad total</h3>
+						<p>Tu caso se maneja con total discreción y respeto, todo queda entre nosotros.</p>
+					</li>
+					<li>
+						<i class="fas fa-heart"></i>
+						<h3>Un servicio para cada caso</h3>
+						<p>Amor, protección, prosperidad y limpiezas, según lo que necesites.</p>
+					</li>
+					<li>
+						<i class="fab fa-whatsapp"></i>
+						<h3>Atención directa</h3>
+						<p>Escríbenos por WhatsApp, estaremos disponibles para ayudarte.</p>
+					</li>
+				</ul>
 			</section>
 
 			<!-- Servicios -->
@@ -68,29 +90,28 @@
 						<!-- Videos -->
 						<section class="col-4 col-12-mobile">
 							<header>
-								<h2 class="icon solid fa-video circled"><span class="label">Posts</span></h2>
+								<h2 class="icon solid fa-video circled"><span class="label">Videos</span></h2>
+								<h3 class="section-title">Testimonios en video</h3>
 							</header>
 							<ul class="divided">
 								<li>
 									<article class="post stub">
-										<video width="auto" height="auto" controls>
+										<video controls preload="none" poster="<?= BASE_URL ?>/images/videos/video-testimony-1.webp">
 											<source src="<?= BASE_URL ?>/images/videos/video-testimony-1.mp4" type="video/mp4">
 										</video>
 										<header>
-											<h3><a class="scrolly tweet autor" href="#comments">- Diego Guzmán</a></h3>
+											<h3 class="tweet">- Diego Guzmán</h3>
 										</header>
-										<span class="timestamp">hace 6 días</span>
 									</article>
 								</li>
 								<li>
 									<article class="post stub">
-										<video width="auto" height="auto" controls>
+										<video controls preload="none" poster="<?= BASE_URL ?>/images/videos/video-testimony-2.webp">
 											<source src="<?= BASE_URL ?>/images/videos/video-testimony-2.mp4" type="video/mp4">
 										</video>
 										<header>
-											<h3><a class="scrolly tweet autor" href="#comments">- Margarita Guzmán</a></h3>
+											<h3 class="tweet">- Margarita Guzmán</h3>
 										</header>
-										<span class="timestamp">hace 3 semanas</span>
 									</article>
 								</li>
 							</ul>

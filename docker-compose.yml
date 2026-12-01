@@ -1,17 +1,17 @@
 services:
   php:
     build: .
-    container_name: maestros-del-amor
+    container_name: portal-del-amor
     volumes:
-      - ./public:/var/www/html/maestrosdelamor/public
-      - ./app:/var/www/html/maestrosdelamor/app
-      - ./storage:/var/www/html/maestrosdelamor/storage
+      - ./public:/var/www/html/portaldelamor/public
+      - ./app:/var/www/html/portaldelamor/app
+      - ./storage:/var/www/html/portaldelamor/storage
     ports:
         - "80:80"
         - "443:443"
     extra_hosts:
-      - "maestrosdelamor.local:127.0.0.1"
-      - "www.maestrosdelamor.local:127.0.0.1"
+      - "portaldelamor.local:127.0.0.1"
+      - "www.portaldelamor.local:127.0.0.1"
     depends_on:
       - mysql
     environment:

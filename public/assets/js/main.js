@@ -6,9 +6,7 @@
 
 			// Carousels
 				carousels: {
-					speed: 4,
-					fadeIn: true,
-					fadeDelay: 250
+					speed: 4
 				},
 
 		};
@@ -29,16 +27,38 @@
 			}, 100);
 		});
 
-	// Dropdowns.
-		$('#nav > ul').dropotron({
-			mode: 'fade',
-			speed: 350,
-			noOpenerFade: true,
-			alignment: 'center'
-		});
-
 	// Scrolly.
 		$('.scrolly').scrolly();
+
+	// Visor de fotos: abre la imagen encima de la página en vez de en otra pestaña.
+		var $lightbox = $('<div class="lightbox"><button type="button" class="lightbox-close" aria-label="Cerrar">&times;</button><img alt="" /></div>').appendTo($body);
+
+		$('#services .image, #testimonys .image').on('click', function(e) {
+			e.preventDefault();
+			$lightbox.children('img').attr('src', this.href);
+			$lightbox.addClass('visible');
+		});
+
+		$lightbox.on('click', function() {
+			$lightbox.removeClass('visible');
+		});
+
+		$window.on('keydown', function(e) {
+			if (e.key === 'Escape')
+				$lightbox.removeClass('visible');
+		});
+
+	// Galería de fotos: muestra todas al pulsar "Ver más" (solo se recorta en móvil).
+		$('#testimonys').addClass('is-collapsed').find('.show-more').on('click', function() {
+			$('#testimonys').removeClass('is-collapsed');
+		});
+
+	// WhatsApp flotante: oculto mientras se ve la portada.
+		var $whatsappFloat = $('.whatsapp-float'), $header = $('#header');
+
+		$window.on('load scroll resize', function() {
+			$whatsappFloat.toggleClass('is-hidden', $window.scrollTop() < $header.outerHeight() * 0.6);
+		});
 
 	// Nav.
 
@@ -75,136 +95,54 @@
 			var	$t = $(this),
 				$forward = $('<span class="forward"></span>'),
 				$backward = $('<span class="backward"></span>'),
+				$progress = $('<div class="progress"><span></span></div>'),
 				$reel = $t.children('.reel'),
 				$items = $reel.children('article');
 
-			var	pos = 0,
-				leftLimit,
-				rightLimit,
-				itemWidth,
-				reelWidth,
-				timerId;
+			var	timerId;
 
-			// Items.
-				if (settings.carousels.fadeIn) {
+			// Progress.
+				$progress.insertAfter($reel);
 
-					$items.addClass('loading');
+				var updateProgress = function() {
+					var r = $reel[0], ratio = r.clientWidth / r.scrollWidth;
 
-					$t.scrollex({
-						mode: 'middle',
-						top: '-20vh',
-						bottom: '-20vh',
-						enter: function() {
-
-							var	timerId,
-								limit = $items.length - Math.ceil($window.width() / itemWidth);
-
-							timerId = window.setInterval(function() {
-								var x = $items.filter('.loading'), xf = x.first();
-
-								if (x.length <= limit) {
-
-									window.clearInterval(timerId);
-									$items.removeClass('loading');
-									return;
-
-								}
-
-								xf.removeClass('loading');
-
-							}, settings.carousels.fadeDelay);
-
-						}
+					$progress.children('span').css({
+						width: (ratio * 100) + '%',
+						left: (r.scrollLeft / r.scrollWidth * 100) + '%'
 					});
-
-				}
-
-			// Main.
-				$t._update = function() {
-					pos = 0;
-					rightLimit = (-1 * reelWidth) + $window.width();
-					leftLimit = 0;
-					$t._updatePos();
 				};
 
-				$t._updatePos = function() { $reel.css('transform', 'translate(' + pos + 'px, 0)'); };
+				$reel.on('scroll', updateProgress);
+				$window.on('load resize', updateProgress);
 
-			// Forward.
-				$forward
-					.appendTo($t)
-					.hide()
-					.mouseenter(function(e) {
-						timerId = window.setInterval(function() {
-							pos -= settings.carousels.speed;
+			// Flechas: con ratón avanzan al pasar por encima; un clic o toque avanza una tarjeta.
+				var bindArrow = function($arrow, direction) {
+					$arrow
+						.appendTo($t)
+						.on('pointerenter', function(e) {
+							if (e.originalEvent.pointerType !== 'mouse')
+								return;
 
-							if (pos <= rightLimit)
-							{
-								window.clearInterval(timerId);
-								pos = rightLimit;
-							}
+							$reel.css('scroll-snap-type', 'none');
 
-							$t._updatePos();
-						}, 10);
-					})
-					.mouseleave(function(e) {
-						window.clearInterval(timerId);
-					});
+							timerId = window.setInterval(function() {
+								$reel.scrollLeft($reel.scrollLeft() + direction * settings.carousels.speed);
+							}, 10);
+						})
+						.on('pointerleave', function() {
+							window.clearInterval(timerId);
+							$reel.css('scroll-snap-type', '');
+						})
+						.on('click', function() {
+							window.clearInterval(timerId);
+							$reel.css('scroll-snap-type', '');
+							$reel[0].scrollBy({ left: direction * $items.first().outerWidth(true), behavior: 'smooth' });
+						});
+				};
 
-			// Backward.
-				$backward
-					.appendTo($t)
-					.hide()
-					.mouseenter(function(e) {
-						timerId = window.setInterval(function() {
-							pos += settings.carousels.speed;
-
-							if (pos >= leftLimit) {
-
-								window.clearInterval(timerId);
-								pos = leftLimit;
-
-							}
-
-							$t._updatePos();
-						}, 10);
-					})
-					.mouseleave(function(e) {
-						window.clearInterval(timerId);
-					});
-
-			// Init.
-				$window.on('load', function() {
-
-					reelWidth = $reel[0].scrollWidth;
-
-					if (browser.mobile) {
-
-						$reel
-							.css('overflow-y', 'hidden')
-							.css('overflow-x', 'scroll')
-							.scrollLeft(0);
-						$forward.hide();
-						$backward.hide();
-
-					}
-					else {
-
-						$reel
-							.css('overflow', 'visible')
-							.scrollLeft(0);
-						$forward.show();
-						$backward.show();
-
-					}
-
-					$t._update();
-
-					$window.on('resize', function() {
-						reelWidth = $reel[0].scrollWidth;
-						$t._update();
-					}).trigger('resize');
-
-				});
+				bindArrow($forward, 1);
+				bindArrow($backward, -1);
 
 		});
 

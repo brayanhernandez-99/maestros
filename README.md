@@ -53,12 +53,12 @@ Este proyecto incluye un entorno de desarrollo completo con **PHP + Apache + MyS
 
 - Sirve para ejecutar comandos en el contenedor, esto te abre una terminal dentro del contenedor.
     ```bash
-        docker exec -it maestros-del-amor bash
+        docker exec -it portal-del-amor bash
     ```
 
 - Ese un comando que te va a mostrar en tiempo real los logs del contenedor.
     ```bash
-        docker logs -f maestros-del-amor
+        docker logs -f portal-del-amor
     ```
 
 ---

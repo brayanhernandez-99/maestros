@@ -44,3 +44,6 @@ Thumbs.db
 
 # Archivos generados por composer
 composer.lock
+
+# Certificados y claves privadas
+/storage/certs/
