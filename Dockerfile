@@ -1,8 +1,5 @@
 FROM php:8.2-apache
 
-# Instalar extensiones necesarias para MySQL
-RUN docker-php-ext-install mysqli pdo pdo_mysql
-
 # Habilitar mod_rewrite en Apache
 # Habilitar SSL en Apache
 RUN a2enmod rewrite

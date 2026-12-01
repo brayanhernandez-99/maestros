@@ -20,7 +20,7 @@ El objetivo principal es demostrar la integración de un backend básico con PHP
 
 # 🚀 Levantar el Proyecto con Docker
 
-Este proyecto incluye un entorno de desarrollo completo con **PHP + Apache + MySQL + phpMyAdmin**, gestionado con **Docker** y **Docker Compose**.
+Este proyecto incluye un entorno de desarrollo completo con **PHP + Apache**, gestionado con **Docker** y **Docker Compose**.
 
 ## 📦 Requisitos previos
 
@@ -40,8 +40,6 @@ Este proyecto incluye un entorno de desarrollo completo con **PHP + Apache + MyS
     Inicia los servicios en segundo plano (modo detach).
     Esto levantará:
     - PHP + Apache → http://localhost:8080
-    - phpMyAdmin → http://localhost:8081
-    - MySQL en el puerto 3306
     ```bash
     docker-compose up -d
     ```
@@ -70,6 +68,3 @@ docker-compose down
 docker-compose build --no-cache
 docker-compose up -d
 ```
-Credenciales phpMyAdmin:
-- Usuario: root
-- Contraseña: root
