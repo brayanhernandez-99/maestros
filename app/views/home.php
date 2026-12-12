@@ -4,6 +4,12 @@
 		<title>Portal del Amor | Amarres de amor, limpiezas y rituales</title>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KCQTFD7Q"></script>
+		<script>
+			window.dataLayer = window.dataLayer || [];
+			function gtag(){dataLayer.push(arguments);}
+			gtag('js', new Date());
+		</script>
 		<meta name="description" content="Consulta con nuestros profesionales en amarres de amor, limpiezas energéticas y rituales. Atención directa por WhatsApp." />
 		<meta property="og:type" content="website" />
 		<meta property="og:title" content="Portal del Amor" />
