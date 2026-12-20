@@ -5,11 +5,13 @@
 		<title><?= $forbidden ? '403 - Acceso denegado' : '404 - Página no encontrada' ?> | Portal del Amor</title>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KCQTFD7Q"></script>
+		<script async src="https://www.googletagmanager.com/gtag/js?id=GTM-KCQTFD7Q"></script>
 		<script>
 			window.dataLayer = window.dataLayer || [];
 			function gtag(){dataLayer.push(arguments);}
 			gtag('js', new Date());
+			gtag('config', 'GTM-KCQTFD7Q');
+			gtag('config', 'AW-18611898060');
 		</script>
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

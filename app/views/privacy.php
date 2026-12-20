@@ -4,11 +4,13 @@
 		<title>Política de privacidad | <?= APP_NAME ?></title>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KCQTFD7Q"></script>
+		<script async src="https://www.googletagmanager.com/gtag/js?id=GTM-KCQTFD7Q"></script>
 		<script>
 			window.dataLayer = window.dataLayer || [];
 			function gtag(){dataLayer.push(arguments);}
 			gtag('js', new Date());
+			gtag('config', 'GTM-KCQTFD7Q');
+			gtag('config', 'AW-18611898060');
 		</script>
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -33,7 +35,7 @@
 			<p>Únicamente para responder tu consulta y prestarte el servicio que solicites. No vendemos ni compartimos tus datos con terceros.</p>
 
 			<h2>Cookies</h2>
-			<p>No usamos cookies ni herramientas de rastreo o analítica. Las tipografías se cargan desde Google Fonts y la conversación se realiza en WhatsApp (Meta), servicios que se rigen por sus propias políticas de privacidad.</p>
+			<p>Usamos la etiqueta de Google (Google Ads) para medir el rendimiento de nuestros anuncios, lo que almacena cookies propias en tu navegador y registra tu visita y los clics hacia WhatsApp, sin identificarte personalmente. Puedes bloquearlas desde la configuración de tu navegador. Las tipografías se cargan desde Google Fonts y la conversación se realiza en WhatsApp (Meta), servicios que se rigen por sus propias políticas de privacidad.</p>
 
 			<h2>Tus derechos</h2>
 			<p>Puedes conocer, actualizar, rectificar y solicitar la supresión de tus datos, así como revocar la autorización para su tratamiento, escribiéndonos por <a href="<?= getWhatsappUrl() ?>" target="_blank" rel="noopener">WhatsApp</a>. Responderemos en los plazos que establece la ley.</p>
